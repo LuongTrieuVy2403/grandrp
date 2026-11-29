@@ -145,8 +145,6 @@
             margin-top: -70px;
             will-change: transform, opacity;
             transform-origin: center center;
-            /* KHÔNG transition 'transform' vì JS điều khiển nó theo cuộn chuột.
-               Hover dùng thuộc tính 'scale' & 'translate' riêng (cộng dồn với transform) nên mượt. */
             scale: 1;
             translate: 0 0;
             transition:
@@ -889,16 +887,14 @@
                         </article>
                     </div>
 
-
-                        <div class="flex items-center justify-between md:justify-end gap-4 shrink-0">
-                            <div class="w-28 sm:w-36 h-1 bg-dark-800 rounded-full overflow-hidden border border-white/10">
-                                <div id="gallery-scroll-progress" class="h-full bg-white transition-none" style="width: 20%;"></div>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-300">
-                                <span>DRAG TO EXPLORE</span>
-                                <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-white animate-nudge"></i>
-                            </span>
+                    <div class="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                        <div class="w-28 sm:w-36 h-1 bg-dark-800 rounded-full overflow-hidden border border-white/10">
+                            <div id="gallery-scroll-progress" class="h-full bg-white transition-none" style="width: 20%;"></div>
                         </div>
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.24em] uppercase text-neutral-300">
+                            <span>DRAG TO EXPLORE</span>
+                            <i data-lucide="move-horizontal" class="w-3.5 h-3.5 text-white animate-nudge"></i>
+                        </span>
                     </div>
                 </div>
 
@@ -1214,15 +1210,16 @@
                         </div>
 
                         <div class="p-6 sm:p-10 space-y-8">
-                            <div class="bg-dark-900 border border-white/15 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div id="receipt-status-banner" class="bg-dark-900 border border-white/15 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div class="flex items-center gap-3.5">
-                                    <span class="relative flex h-3.5 w-3.5 shrink-0">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
+                                    <span id="receipt-status-ping-wrap" class="relative flex h-3.5 w-3.5 shrink-0">
+                                        <span id="receipt-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                        <span id="receipt-status-dot" class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
                                     </span>
                                     <div>
                                         <span class="text-xs uppercase tracking-widest text-neutral-400 block">Trạng thái xử lý hiện tại</span>
-                                        <span class="font-display italic font-bold text-xl text-white tracking-wide">ĐANG CHỜ XÉT DUYỆT (PENDING REVIEW)</span>
+                                        <span id="receipt-status-title" class="font-display italic font-bold text-xl text-white tracking-wide">ĐANG CHỜ XÉT DUYỆT (PENDING REVIEW)</span>
+                                        <p id="receipt-review-meta" class="hidden text-xs text-neutral-400 mt-1"></p>
                                     </div>
                                 </div>
                                 <span class="text-xs font-mono text-neutral-400" id="receipt-timestamp">Nộp lúc: 15:17 - 29/11/2026</span>
@@ -2325,6 +2322,7 @@
             };
 
             updateUIAuthState();
+            syncApplicationFromDatabase(currentUser.id);
             if (toastMsg) showToast(toastMsg);
 
             const savedPending = sessionStorage.getItem('grandrp_pending_action');
@@ -2381,7 +2379,6 @@
                         })
                     });
 
-                    // Nếu server trả về 405 (Method Not Allowed), thử gọi GET kèm query string
                     if (res.status === 405) {
                         const sep = endpoint.includes('?') ? '&' : '?';
                         const getUrl = `${endpoint}${sep}code=${encodeURIComponent(authCode)}&redirect_uri=${encodeURIComponent(REAL_DISCORD_OAUTH_CONFIG.redirectUri)}`;
@@ -2492,12 +2489,28 @@
                 eyebrow.textContent = 'ĐƠN ĐĂNG KÝ';
                 title.textContent = 'QUẢN LÝ ĐƠN ĐĂNG KÝ CỦA BẠN';
 
+                renderSubmittedApplicationReceipt(submittedApplication);
                 if (submittedApplication) {
                     receiptCard.classList.remove('hidden');
                     emptyBox.classList.add('hidden');
                 } else {
                     receiptCard.classList.add('hidden');
                     emptyBox.classList.remove('hidden');
+                }
+
+                if (currentUser && currentUser.id) {
+                    syncApplicationFromDatabase(currentUser.id).then((latest) => {
+                        if (whitelistSubmode !== 'status') return;
+                        renderSubmittedApplicationReceipt(latest);
+                        if (latest) {
+                            receiptCard.classList.remove('hidden');
+                            emptyBox.classList.add('hidden');
+                        } else {
+                            receiptCard.classList.add('hidden');
+                            emptyBox.classList.remove('hidden');
+                        }
+                        lucide.createIcons();
+                    });
                 }
             }
             lucide.createIcons();
@@ -2758,7 +2771,7 @@
             return `849201948${hash}`;
         }
 
-        function authorizeDiscord() {
+        async function authorizeDiscord() {
             const customInput = document.getElementById('oauth-custom-username').value.trim();
             const username = customInput !== '' ? customInput : 'trieuvy_rp#0001';
             const discordId = generateSnowflakeID(username);
@@ -2768,6 +2781,7 @@
                 id: discordId,
                 avatar: null
             }, `Đã đăng nhập Discord (${username}). Bấm vào Avatar trên góc phải để mở menu.`);
+            await syncApplicationFromDatabase(discordId);
         }
 
         function logoutDiscord() {
@@ -2864,8 +2878,17 @@
 
                 const statusBadge = document.getElementById('hero-status-badge');
                 if (submittedApplication) {
-                    statusBadge.textContent = 'Đang chờ BQT duyệt';
-                    statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-amber-400 text-black font-bold uppercase tracking-wider';
+                    const st = String(submittedApplication.status || 'pending').toLowerCase();
+                    if (st === 'approved') {
+                        statusBadge.textContent = 'Đã duyệt';
+                        statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-emerald-400 text-black font-bold uppercase tracking-wider';
+                    } else if (st === 'rejected') {
+                        statusBadge.textContent = 'Bị từ chối';
+                        statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-red-500 text-white font-bold uppercase tracking-wider';
+                    } else {
+                        statusBadge.textContent = 'Đang chờ BQT duyệt';
+                        statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-amber-400 text-black font-bold uppercase tracking-wider';
+                    }
                 } else {
                     statusBadge.textContent = 'Chưa nộp hồ sơ';
                     statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-white/10 border border-white/20 text-white font-bold uppercase tracking-wider';
@@ -2960,39 +2983,43 @@
             const now = new Date();
             const pad = (n) => String(n).padStart(2, '0');
             const formattedTime = `${pad(now.getHours())}:${pad(now.getMinutes())} - ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+            const realNameVal = document.getElementById('real-name') ? document.getElementById('real-name').value.trim() : '';
+            const generatedCode = `#GRP-WL-2026-${randomSuffix}`;
 
-            const q3Labels = {
-                'A': 'A. Cảnh sát nổ súng tiêu diệt đối tượng cướp ngân hàng sau khi đối tượng này bắn trả lực lượng chức năng.',
-                'B': 'B. Rút súng bắn gục một người chơi lạ mặt đang đứng chờ xe buýt mà không có bất kỳ lời nói, mâu thuẫn hay tình huống RP nào trước đó.',
-                'C': 'C. Hai băng đảng tuyên chiến và hẹn đấu súng tại khu vực hoang vắng ngoài thành phố sau khi đã thương lượng bất thành.'
-            };
-
-            submittedApplication = {
-                code: `#GRP-WL-2026-${randomSuffix}`,
-                timestamp: formattedTime,
-                discordId: currentUser.id,
-                discordUsername: currentUser.username,
-                birthYear: birthYearVal,
-                charName: charNameVal,
-                charDob: charDobVal,
-                charOrigin: charOriginVal,
-                rpExp: rpExpVal,
-                steamUrl: steamUrlVal,
-                backstoryText: backstoryVal,
+            const dbPayload = {
+                code: generatedCode,
+                discord_id: String(currentUser.id),
+                discord_username: String(currentUser.username),
+                real_name: realNameVal || null,
+                birth_year: birthYearVal,
+                steam_url: steamUrlVal,
+                char_name: charNameVal,
+                char_dob: charDobVal,
+                char_origin: charOriginVal,
+                rp_exp: rpExpVal,
+                backstory_text: backstoryVal,
                 q1: q1Val,
                 q2: q2Val,
-                q3Answer: q3Checked.value,
-                q3Label: q3Labels[q3Checked.value] || q3Checked.value
+                q3_answer: q3Checked.value
             };
+
+            submittedApplication = normalizeApplicationRecord({
+                ...dbPayload,
+                timestamp: formattedTime,
+                status: 'pending'
+            }, currentUser);
 
             if (REAL_DISCORD_OAUTH_CONFIG.backendSubmitEndpoint) {
                 try {
                     const resp = await fetch(REAL_DISCORD_OAUTH_CONFIG.backendSubmitEndpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(submittedApplication)
+                        body: JSON.stringify(dbPayload)
                     });
-                    if (!resp.ok) {
+                    const respData = await resp.json().catch(() => ({}));
+                    if (resp.ok && respData.application) {
+                        submittedApplication = normalizeApplicationRecord(respData.application, currentUser);
+                    } else {
                         showToast('Không thể lưu đơn lên máy chủ, đang hiển thị bản sao cục bộ.');
                     }
                 } catch (e) {
@@ -3000,17 +3027,7 @@
                 }
             }
 
-            document.getElementById('receipt-code').textContent = submittedApplication.code;
-            document.getElementById('receipt-timestamp').textContent = `Nộp lúc: ${submittedApplication.timestamp}`;
-            document.getElementById('receipt-char-name').textContent = submittedApplication.charName;
-            document.getElementById('receipt-discord').textContent = `${currentUser.username} (${currentUser.id})`;
-            document.getElementById('receipt-exp').textContent = submittedApplication.rpExp;
-            document.getElementById('receipt-steam').textContent = submittedApplication.steamUrl;
-
-            document.getElementById('receipt-backstory-text').textContent = submittedApplication.backstoryText;
-            document.getElementById('receipt-q1-text').textContent = submittedApplication.q1;
-            document.getElementById('receipt-q2-text').textContent = submittedApplication.q2;
-            document.getElementById('receipt-q3-text').textContent = submittedApplication.q3Label;
+            renderSubmittedApplicationReceipt(submittedApplication);
 
             updateUIAuthState();
             switchWhitelistSubmode('status');
@@ -3052,12 +3069,7 @@
 
             let ticking = false;
             let layoutWidth = 0;
-
-            // Mỗi lần tải trang là một "seed" ngẫu nhiên mới => ảnh tủa ra mỗi lần một kiểu.
-            // Khi đổi kích thước cửa sổ vẫn dùng lại seed này nên bố cục không nhảy lung tung.
             const layoutSeed = (Math.random() * 4294967296) >>> 0;
-
-            // Thông số bố cục (được điều chỉnh theo độ rộng màn hình trong computeLayout)
             const cfg = { maxRot: 6, hover: 1.07, pad: 8, edge: 14 };
 
             function mulberry32(a) {
@@ -3073,7 +3085,6 @@
                 return 1 - Math.pow(1 - t, 3);
             }
 
-            // ---- Kiểm tra va chạm giữa 2 hình chữ nhật xoay (SAT) ----
             function corners(r) {
                 const c = Math.cos(r.ang), s = Math.sin(r.ang);
                 return [[-r.hw, -r.hh], [r.hw, -r.hh], [r.hw, r.hh], [-r.hw, r.hh]]
@@ -3081,7 +3092,6 @@
             }
 
             function rectsOverlap(a, b) {
-                // Loại nhanh: nếu 2 hình tròn ngoại tiếp còn không chạm nhau thì chắc chắn không đè
                 const dx = a.cx - b.cx, dy = a.cy - b.cy;
                 const ra = Math.hypot(a.hw, a.hh), rb = Math.hypot(b.hw, b.hh);
                 if (dx * dx + dy * dy >= (ra + rb) * (ra + rb)) return false;
@@ -3095,7 +3105,7 @@
                     let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
                     for (const p of ca) { const d = p[0] * ax + p[1] * ay; if (d < minA) minA = d; if (d > maxA) maxA = d; }
                     for (const p of cb) { const d = p[0] * ax + p[1] * ay; if (d < minB) minB = d; if (d > maxB) maxB = d; }
-                    if (maxA <= minB || maxB <= minA) return false; // có trục tách => không đè nhau
+                    if (maxA <= minB || maxB <= minA) return false;
                 }
                 return true;
             }
@@ -3104,8 +3114,6 @@
                 const placed = [captionRect];
                 const result = [];
                 for (const it of items) {
-                    // Lấy vài vị trí hợp lệ ngẫu nhiên, ưu tiên những chỗ thoáng (xa ảnh khác)
-                    // để các ảnh trải đều ra khung thay vì dồn cục một góc.
                     const candidates = [];
                     for (let t = 0; t < 120 && candidates.length < 8; t++) {
                         const ang = (rng() * 2 - 1) * cfg.maxRot * Math.PI / 180;
@@ -3129,7 +3137,6 @@
                     }
                     if (candidates.length === 0) return null;
                     candidates.sort((x, y) => y.nearest - x.nearest);
-                    // Chọn ngẫu hứng trong top 3 chỗ thoáng nhất
                     const pick = candidates[Math.floor(rng() * Math.min(3, candidates.length))];
                     placed.push(pick.r);
                     result.push({ x: pick.r.cx, y: pick.r.cy, rot: pick.r.ang * 180 / Math.PI, scale: pick.sc });
@@ -3139,10 +3146,9 @@
 
             function computeLayout() {
                 const W = stage.clientWidth;
-                if (!W) return; // trang chủ đang bị ẩn => giữ nguyên bố cục cũ
+                if (!W) return;
                 layoutWidth = W;
 
-                // Màn hình hẹp/cảm ứng: ít cần chừa chỗ cho hover, ảnh nghiêng ít hơn để xếp vừa 2 cột
                 const narrow = W < 640;
                 const canHover = !(window.matchMedia && window.matchMedia('(hover: none)').matches);
                 cfg.maxRot = narrow ? 4 : 6;
@@ -3170,7 +3176,7 @@
                     for (let attempt = 0; attempt < 30 && !result; attempt++) {
                         result = tryLayout(W, H, rng, items, captionRect);
                     }
-                    if (!result) H *= 1.04; // chưa đủ chỗ => kéo cao khung thêm một chút rồi thử lại
+                    if (!result) H *= 1.04;
                 }
                 if (!result) return;
 
@@ -3233,7 +3239,6 @@
             function onResize() {
                 clearTimeout(resizeTimer);
                 resizeTimer = setTimeout(() => {
-                    // Chỉ tính lại khi chiều rộng thật sự đổi (tránh giật khi thanh địa chỉ mobile co giãn)
                     if (Math.abs(stage.clientWidth - layoutWidth) > 30) computeLayout();
                     onScrollOrResize();
                 }, 150);
@@ -3245,7 +3250,6 @@
             computeLayout();
             updateScatter();
 
-            // Font Oswald tải xong có thể làm đổi kích thước dòng chữ giữa => tính lại một lần
             if (document.fonts && document.fonts.ready) {
                 document.fonts.ready.then(() => {
                     layoutWidth = 0;
@@ -3355,6 +3359,121 @@
 
             syncGalleryProgress();
         })();
+
+        const Q3_ANSWER_LABELS = {
+            'A': 'A. Cảnh sát nổ súng tiêu diệt đối tượng cướp ngân hàng sau khi đối tượng này bắn trả lực lượng chức năng.',
+            'B': 'B. Rút súng bắn gục một người chơi lạ mặt đang đứng chờ xe buýt mà không có bất kỳ lời nói, mâu thuẫn hay tình huống RP nào trước đó.',
+            'C': 'C. Hai băng đảng tuyên chiến và hẹn đấu súng tại khu vực hoang vắng ngoài thành phố sau khi đã thương lượng bất thành.'
+        };
+
+        function normalizeApplicationRecord(rawApp, fallbackUser = null) {
+            if (!rawApp) return null;
+            const createdAt = rawApp.created_at ? new Date(rawApp.created_at) : null;
+            let formattedTime = rawApp.timestamp || '';
+            if (!formattedTime && createdAt && !isNaN(createdAt.getTime())) {
+                const pad = (n) => String(n).padStart(2, '0');
+                formattedTime = `${pad(createdAt.getHours())}:${pad(createdAt.getMinutes())} - ${pad(createdAt.getDate())}/${pad(createdAt.getMonth() + 1)}/${createdAt.getFullYear()}`;
+            }
+            const q3Code = rawApp.q3_answer || rawApp.q3Answer || '';
+            const discordId = String(rawApp.discord_id || rawApp.discordId || (fallbackUser && fallbackUser.id) || '');
+            const discordUsername = String(rawApp.discord_username || rawApp.discordUsername || (fallbackUser && fallbackUser.username) || '');
+
+            return {
+                id: rawApp.id || null,
+                code: rawApp.code || '#GRP-WL-2026-0000',
+                timestamp: formattedTime,
+                discordId: discordId,
+                discordUsername: discordUsername,
+                realName: rawApp.real_name || rawApp.realName || '',
+                birthYear: rawApp.birth_year || rawApp.birthYear || '',
+                charName: rawApp.char_name || rawApp.charName || '',
+                charDob: rawApp.char_dob || rawApp.charDob || '',
+                charOrigin: rawApp.char_origin || rawApp.charOrigin || '',
+                rpExp: rawApp.rp_exp || rawApp.rpExp || '',
+                steamUrl: rawApp.steam_url || rawApp.steamUrl || '',
+                backstoryText: rawApp.backstory_text || rawApp.backstoryText || '',
+                q1: rawApp.q1 || '',
+                q2: rawApp.q2 || '',
+                q3Answer: q3Code,
+                q3Label: rawApp.q3Label || Q3_ANSWER_LABELS[q3Code] || q3Code,
+                status: String(rawApp.status || 'pending').toLowerCase(),
+                reviewNote: rawApp.review_note || rawApp.reviewNote || '',
+                reviewedBy: rawApp.reviewed_by || rawApp.reviewedBy || '',
+                reviewedAt: rawApp.reviewed_at || rawApp.reviewedAt || ''
+            };
+        }
+
+        function renderSubmittedApplicationReceipt(app) {
+            const receiptCard = document.getElementById('submitted-receipt-card');
+            const emptyBox = document.getElementById('no-submitted-app-box');
+            if (!app) {
+                if (receiptCard) receiptCard.classList.add('hidden');
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            const status = String(app.status || 'pending').toLowerCase();
+            const statusTitleEl = document.getElementById('receipt-status-title');
+            const statusPingEl = document.getElementById('receipt-status-ping');
+            const statusDotEl = document.getElementById('receipt-status-dot');
+            const reviewMetaEl = document.getElementById('receipt-review-meta');
+
+            if (statusTitleEl && statusPingEl && statusDotEl && reviewMetaEl) {
+                if (status === 'approved') {
+                    statusTitleEl.textContent = 'ĐÃ ĐƯỢC DUYỆT (APPROVED)';
+                    statusPingEl.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60';
+                    statusDotEl.className = 'relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-400';
+                    reviewMetaEl.textContent = app.reviewedBy ? `Người duyệt: ${app.reviewedBy}` : 'Hồ sơ của bạn đã được Ban Quản Trị phê duyệt.';
+                    reviewMetaEl.classList.remove('hidden');
+                } else if (status === 'rejected') {
+                    statusTitleEl.textContent = 'BỊ TỪ CHỐI (REJECTED)';
+                    statusPingEl.className = 'hidden';
+                    statusDotEl.className = 'relative inline-flex rounded-full h-3.5 w-3.5 bg-red-500';
+                    const reasonText = app.reviewNote ? ` • Lý do: ${app.reviewNote}` : '';
+                    const reviewerText = app.reviewedBy ? `Người xử lý: ${app.reviewedBy}` : 'Hồ sơ chưa đạt yêu cầu.';
+                    reviewMetaEl.textContent = `${reviewerText}${reasonText}`;
+                    reviewMetaEl.classList.remove('hidden');
+                } else {
+                    statusTitleEl.textContent = 'ĐANG CHỜ XÉT DUYỆT (PENDING REVIEW)';
+                    statusPingEl.className = 'animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75';
+                    statusDotEl.className = 'relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400';
+                    reviewMetaEl.textContent = '';
+                    reviewMetaEl.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('receipt-code').textContent = app.code;
+            document.getElementById('receipt-timestamp').textContent = app.timestamp ? `Nộp lúc: ${app.timestamp}` : '';
+            document.getElementById('receipt-char-name').textContent = app.charName;
+            document.getElementById('receipt-discord').textContent = `${app.discordUsername} (${app.discordId})`;
+            document.getElementById('receipt-exp').textContent = app.rpExp;
+            document.getElementById('receipt-steam').textContent = app.steamUrl;
+
+            document.getElementById('receipt-backstory-text').textContent = app.backstoryText;
+            document.getElementById('receipt-q1-text').textContent = app.q1;
+            document.getElementById('receipt-q2-text').textContent = app.q2;
+            document.getElementById('receipt-q3-text').textContent = app.q3Label;
+        }
+
+        async function syncApplicationFromDatabase(discordId) {
+            if (!discordId || !REAL_DISCORD_OAUTH_CONFIG.backendSubmitEndpoint) return null;
+            try {
+                const sep = REAL_DISCORD_OAUTH_CONFIG.backendSubmitEndpoint.includes('?') ? '&' : '?';
+                const res = await fetch(`${REAL_DISCORD_OAUTH_CONFIG.backendSubmitEndpoint}${sep}discord_id=${encodeURIComponent(discordId)}`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                const normalized = data && data.application ? normalizeApplicationRecord(data.application, currentUser) : null;
+                submittedApplication = normalized;
+                renderSubmittedApplicationReceipt(submittedApplication);
+                updateUIAuthState();
+                if (currentView === 'whitelist' && whitelistSubmode === 'status') {
+                    switchWhitelistSubmode('status');
+                }
+                return submittedApplication;
+            } catch (_) {
+                return null;
+            }
+        }
 
         hydrateDiscordUserFromCallback();
     </script>
