@@ -266,11 +266,8 @@
                 <!-- Left: G Shield Logo + GRAND ROLEPLAY + VIETNAM & SERVER STATUS Pills -->
                 <div class="flex items-center gap-3 sm:gap-4 min-w-0">
                     <button type="button" onclick="navigateToView('home')" class="flex items-center gap-3 group focus:outline-none shrink-0 text-left">
-                        <div class="w-10 h-10 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-                            <svg viewBox="0 0 120 130" class="w-full h-full drop-shadow-[0_0_10px_rgba(255,255,255,0.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M60 8C37 8 18 14 10 20C10 68 28 102 60 122C92 102 108 74 110 46H58V64H89C85 81 74 94 60 103C41 90 29 66 28 32C38 27 49 25 60 25C73 25 85 29 94 35L108 21C95 12 78 8 60 8Z" fill="#FFFFFF"/>
-                                <path d="M44 46H92C91 52 90 56 89 60H53V46H44Z" fill="#FFFFFF" fill-opacity="0.92"/>
-                            </svg>
+                        <div class="w-11 h-11 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                            <img src="https://i.postimg.cc/SscsBHQR/image.png" alt="GRAND ROLEPLAY Logo" class="w-full h-full object-contain drop-shadow-[0_0_10px_rgba(255,255,255,0.28)]">
                         </div>
                         <div class="flex flex-col">
                             <span class="font-display italic font-bold text-lg sm:text-xl tracking-wider uppercase text-white leading-none">
@@ -289,9 +286,9 @@
                             <span>VIETNAM</span>
                         </span>
                         <button type="button" onclick="navigateToView('server-info')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-dark-800 hover:bg-dark-750 border border-white/15 hover:border-white/35 text-[11px] font-mono font-semibold uppercase text-white transition-colors" title="Xem thông tin máy chủ">
-                            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.9)] animate-pulse"></span>
                             <span>SERVER STATUS:</span>
-                            <span class="font-bold text-white">0 ONLINE</span>
+                            <span class="font-bold text-emerald-400">0 ONLINE</span>
                         </button>
                     </div>
                 </div>
@@ -314,7 +311,7 @@
                     <!-- SỰ KIỆN Dropdown (with HOT Pill) -->
                     <div class="relative dropdown-wrap">
                         <button type="button" data-nav="events" onclick="navigateToView('events')" class="nav-item-btn relative px-3 py-2 rounded-lg border border-transparent text-xs font-bold uppercase tracking-wider text-neutral-300 hover:text-white hover:bg-white/5 transition-all inline-flex items-center gap-1.5">
-                            <span class="absolute -top-2 right-1 px-1.5 py-0.5 rounded bg-white text-black text-[9px] font-extrabold tracking-widest uppercase shadow">
+                            <span class="absolute -top-2 right-1 px-1.5 py-0.5 rounded bg-gradient-to-r from-orange-500 to-red-500 text-white text-[9px] font-extrabold tracking-widest uppercase shadow">
                                 HOT
                             </span>
                             <span>SỰ KIỆN</span>
@@ -324,7 +321,7 @@
                             <div class="bg-dark-800 border border-white/20 rounded-xl p-2 shadow-2xl space-y-1">
                                 <button type="button" onclick="navigateToView('events', 'all')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-white/10 text-xs font-semibold text-white flex items-center justify-between">
                                     <span>Tất cả sự kiện đang diễn ra</span>
-                                    <span class="px-1.5 py-0.5 rounded bg-white text-black text-[9px] font-extrabold">HOT</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-orange-500 to-red-500 text-white text-[9px] font-extrabold">HOT</span>
                                 </button>
                                 <button type="button" onclick="navigateToView('events', 'street-race')" class="w-full text-left px-3.5 py-2.5 rounded-lg hover:bg-white/10 text-xs text-neutral-300 hover:text-white">
                                     Giải Đua Đêm Vinewood Drift
@@ -340,7 +337,7 @@
                 <!-- Right Discord Auth & Monochrome Avatar Dropdown Area -->
                 <div class="hidden md:flex items-center gap-2.5 shrink-0">
                     <div id="nav-logged-out">
-                        <button type="button" onclick="handleDiscordLoginClick()" class="px-4 py-2.5 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-xs uppercase tracking-wider transition-all glow-white-hover flex items-center gap-2">
+                        <button type="button" onclick="handleDiscordLoginClick()" class="px-4 py-2.5 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs uppercase tracking-wider transition-all hover:shadow-[0_0_24px_rgba(88,101,242,0.5)] flex items-center gap-2">
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
                             </svg>
@@ -350,8 +347,9 @@
 
                     <!-- Circular Avatar Button + Dropdown Menu -->
                     <div id="nav-logged-in" class="hidden relative avatar-dropdown-wrap">
-                        <button type="button" onclick="toggleAvatarDropdown(event)" aria-label="Menu tài khoản người dùng" class="w-11 h-11 rounded-full bg-white text-black border-2 border-white/80 hover:border-white flex items-center justify-center font-display italic font-bold text-sm uppercase overflow-hidden transition-all glow-white-hover focus:outline-none">
-                            <img id="nav-avatar-img" src="" alt="Avatar Discord" class="hidden w-full h-full object-cover grayscale contrast-125">
+                        <span class="absolute bottom-0 right-0 z-10 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-dark-900 pointer-events-none"></span>
+                        <button type="button" onclick="toggleAvatarDropdown(event)" aria-label="Menu tài khoản người dùng" class="w-11 h-11 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white border-2 border-white/80 hover:border-white flex items-center justify-center font-display italic font-bold text-sm uppercase overflow-hidden transition-all glow-white-hover focus:outline-none">
+                            <img id="nav-avatar-img" src="" alt="Avatar Discord" class="hidden w-full h-full object-cover">
                             <span id="nav-avatar">TV</span>
                         </button>
 
@@ -407,8 +405,8 @@
                 <!-- Mobile Menu Button -->
                 <div class="lg:hidden flex items-center gap-2">
                     <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-dark-800 border border-white/15 text-[10px] font-mono text-neutral-200">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
-                        153 ONLINE
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-emerald-400">153 ONLINE</span>
                     </span>
                     <button id="mobile-menu-btn" class="p-2.5 rounded-xl text-neutral-300 hover:text-white hover:bg-dark-750 border border-white/10 focus:outline-none" aria-label="Mở menu">
                         <i data-lucide="menu" class="w-6 h-6"></i>
@@ -424,7 +422,7 @@
                     <i data-lucide="globe" class="w-3 h-3"></i> VIETNAM
                 </span>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-dark-800 border border-white/15 text-[10px] font-mono text-white">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span> SERVER STATUS: 153 ONLINE
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> <span class="text-emerald-400">SERVER STATUS: 153 ONLINE</span>
                 </span>
             </div>
 
@@ -447,14 +445,14 @@
             <button type="button" onclick="navigateToView('events')" class="mobile-link w-full text-left px-4 py-3 rounded-xl text-sm font-bold uppercase tracking-wider text-neutral-200 hover:text-white hover:bg-white/5 flex items-center justify-between">
                 <span class="flex items-center gap-2">
                     <span>SỰ KIỆN</span>
-                    <span class="px-1.5 py-0.5 rounded bg-white text-black text-[9px] font-extrabold">HOT</span>
+                    <span class="px-1.5 py-0.5 rounded bg-gradient-to-r from-orange-500 to-red-500 text-white text-[9px] font-extrabold">HOT</span>
                 </span>
                 <i data-lucide="chevron-right" class="w-4 h-4 text-neutral-500"></i>
             </button>
 
             <div class="pt-4 border-t border-white/10">
                 <div id="mobile-nav-logged-out">
-                    <button type="button" onclick="handleDiscordLoginClick()" class="w-full py-3.5 px-4 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5">
+                    <button type="button" onclick="handleDiscordLoginClick()" class="w-full py-3.5 px-4 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
                         </svg>
@@ -464,7 +462,7 @@
                 <div id="mobile-nav-logged-in" class="hidden flex-col gap-2.5">
                     <div class="flex items-center justify-between p-3 rounded-xl bg-dark-750 border border-white/15">
                         <div class="flex items-center gap-3">
-                            <div id="mobile-nav-avatar" class="w-9 h-9 rounded-full bg-white text-black font-display font-bold text-sm flex items-center justify-center uppercase">TV</div>
+                            <div id="mobile-nav-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white font-display font-bold text-sm flex items-center justify-center uppercase">TV</div>
                             <div>
                                 <div id="mobile-nav-username" class="text-sm font-bold text-white">trieuvy_rp#0001</div>
                                 <div id="mobile-nav-userid" class="text-[11px] font-mono text-neutral-400">ID: 849201948271640576</div>
@@ -510,17 +508,14 @@
 
                 <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
                     <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-dark-800/90 border border-white/15 backdrop-blur-md mb-7">
-                        <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                         <span class="text-xs font-bold tracking-[0.2em] uppercase text-neutral-200">
                             Whitelist • GRAND ROLEPLAY VN
                         </span>
                     </div>
 
-                    <div class="w-20 h-20 sm:w-24 sm:h-24 mb-6 animate-float">
-                        <svg viewBox="0 0 120 130" class="w-full h-full drop-shadow-[0_0_24px_rgba(255,255,255,0.22)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M60 8C37 8 18 14 10 20C10 68 28 102 60 122C92 102 108 74 110 46H58V64H89C85 81 74 94 60 103C41 90 29 66 28 32C38 27 49 25 60 25C73 25 85 29 94 35L108 21C95 12 78 8 60 8Z" fill="#FFFFFF"/>
-                            <path d="M44 46H92C91 52 90 56 89 60H53V46H44Z" fill="#FFFFFF" fill-opacity="0.92"/>
-                        </svg>
+                    <div class="w-32 h-32 sm:w-44 sm:h-44 mb-6 animate-float">
+                        <img src="https://i.postimg.cc/SscsBHQR/image.png" alt="GRAND ROLEPLAY Logo" class="w-full h-full object-contain drop-shadow-[0_0_28px_rgba(255,255,255,0.25)]">
                     </div>
 
                     <h1 class="font-display italic font-bold text-4xl sm:text-6xl md:text-7xl tracking-tight uppercase text-white text-glow leading-[1.05] mb-5">
@@ -532,7 +527,7 @@
                     </p>
 
                     <div id="hero-cta-logged-out" class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
-                        <button type="button" onclick="handleDiscordLoginClick()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white text-black hover:bg-neutral-200 font-bold text-sm uppercase tracking-wider transition-all duration-300 glow-white glow-white-hover flex items-center justify-center gap-3">
+                        <button type="button" onclick="handleDiscordLoginClick()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold text-sm uppercase tracking-wider transition-all duration-300 shadow-[0_0_28px_rgba(88,101,242,0.45)] hover:shadow-[0_0_38px_rgba(88,101,242,0.65)] flex items-center justify-center gap-3">
                             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
                             </svg>
@@ -699,8 +694,8 @@
                     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-10">
                         <div class="flex items-center gap-2.5 pt-1">
                             <span class="relative flex h-2 w-2">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
                             </span>
                             <span class="font-mono text-[11px] font-bold tracking-[0.26em] uppercase text-neutral-300">
                                 LIVE CITY FEED
@@ -956,14 +951,14 @@
                     <form id="whitelist-application-form" onsubmit="handleApplicationSubmit(event)" class="p-6 sm:p-10 space-y-10">
                         <div class="bg-dark-900 border border-white/15 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center gap-3.5">
-                                <div id="form-avatar" class="w-12 h-12 rounded-full bg-white text-black font-display font-bold text-lg flex items-center justify-center uppercase shrink-0 overflow-hidden">
-                                    <img id="form-avatar-img" src="" alt="Avatar" class="hidden w-full h-full object-cover grayscale contrast-125">
+                                <div id="form-avatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 via-violet-500 to-fuchsia-500 text-white font-display font-bold text-lg flex items-center justify-center uppercase shrink-0 overflow-hidden">
+                                    <img id="form-avatar-img" src="" alt="Avatar" class="hidden w-full h-full object-cover">
                                     <span id="form-avatar-initials">TV</span>
                                 </div>
                                 <div>
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span id="form-display-username" class="font-bold text-white text-base">trieuvy_rp#0001</span>
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white text-black text-[10px] font-extrabold uppercase tracking-wider">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400 text-black text-[10px] font-extrabold uppercase tracking-wider">
                                             <i data-lucide="shield-check" class="w-3 h-3"></i>
                                             Đã xác thực OAuth2
                                         </span>
@@ -1177,8 +1172,8 @@
                             <div class="bg-dark-900 border border-white/15 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div class="flex items-center gap-3.5">
                                     <span class="relative flex h-3.5 w-3.5 shrink-0">
-                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-white"></span>
+                                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                                        <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-400"></span>
                                     </span>
                                     <div>
                                         <span class="text-xs uppercase tracking-widest text-neutral-400 block">Trạng thái xử lý hiện tại</span>
@@ -1485,7 +1480,7 @@
 
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10">
                     <div class="bg-dark-800 border border-white/15 rounded-2xl p-6 text-center">
-                        <div class="font-display font-bold text-3xl sm:text-4xl text-white mb-1.5">153</div>
+                        <div class="font-display font-bold text-3xl sm:text-4xl text-emerald-400 mb-1.5">153</div>
                         <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400">NGƯỜI ONLINE CÙNG LÚC</div>
                     </div>
                     <div class="bg-dark-800 border border-white/15 rounded-2xl p-6 text-center">
@@ -1559,7 +1554,7 @@
                     <h1 class="font-display italic font-bold text-4xl sm:text-6xl uppercase tracking-tight text-white">
                         SỰ KIỆN <span class="underline decoration-white/30 underline-offset-8">GRAND RP</span>
                     </h1>
-                    <span class="px-3 py-1 rounded-full bg-white text-black font-mono font-extrabold text-xs uppercase tracking-widest">
+                    <span class="px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white font-mono font-extrabold text-xs uppercase tracking-widest">
                         HOT SEASON
                     </span>
                 </div>
@@ -1584,7 +1579,7 @@
                         <div>
                             <div class="relative h-48 bg-dark-900 border-b border-white/10">
                                 <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Vinewood Night Drift" onerror="this.style.display='none'" class="w-full h-full object-cover grayscale contrast-125 opacity-55">
-                                <span class="absolute top-4 left-4 px-2.5 py-1 rounded bg-white text-black text-[10px] font-extrabold uppercase tracking-wider">HOT</span>
+                                <span class="absolute top-4 left-4 px-2.5 py-1 rounded bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider">HOT</span>
                                 <span class="absolute top-4 right-4 px-2.5 py-1 rounded bg-dark-950/90 border border-white/15 text-[11px] font-mono text-neutral-200">20:00 • TỐI NAY</span>
                             </div>
                             <div class="p-6">
@@ -1605,7 +1600,7 @@
                         <div>
                             <div class="relative h-48 bg-dark-900 border-b border-white/10">
                                 <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=80" alt="Pacific Bank Heist Arc" onerror="this.style.display='none'" class="w-full h-full object-cover grayscale contrast-125 opacity-55">
-                                <span class="absolute top-4 left-4 px-2.5 py-1 rounded bg-white text-black text-[10px] font-extrabold uppercase tracking-wider">HOT</span>
+                                <span class="absolute top-4 left-4 px-2.5 py-1 rounded bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider">HOT</span>
                                 <span class="absolute top-4 right-4 px-2.5 py-1 rounded bg-dark-950/90 border border-white/15 text-[11px] font-mono text-neutral-200">CUỐI TUẦN</span>
                             </div>
                             <div class="p-6">
@@ -1757,13 +1752,13 @@
                         <div class="py-2.5 flex items-center justify-between gap-4">
                             <dt class="uppercase tracking-wider text-neutral-400 font-semibold">TRẠNG THÁI</dt>
                             <dd class="font-mono font-bold text-white inline-flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                 Đang mở
                             </dd>
                         </div>
                         <div class="py-2.5 flex items-center justify-between gap-4">
                             <dt class="uppercase tracking-wider text-neutral-400 font-semibold">NGƯỜI CHƠI</dt>
-                            <dd class="font-mono font-bold text-white">153 online</dd>
+                            <dd class="font-mono font-bold text-emerald-400">153 online</dd>
                         </div>
                         <div class="py-2.5 flex items-center justify-between gap-4">
                             <dt class="uppercase tracking-wider text-neutral-400 font-semibold">FRAMEWORK</dt>
@@ -1910,83 +1905,342 @@
         let pendingAuthAction = null;
 
         const RULE_GROUPS = [
+    {
+        "id": "core-rp",
+        "code": "NHÓM 01",
+        "countLabel": "9 điều",
+        "section": "QUY ĐỊNH CHUNG",
+        "title": "LUẬT NHẬP VAI CỐT LÕI",
+        "summary": "Nền tảng nhập vai: IC/OOC, Metagaming, Powergaming, Non RP, Low Effort RP và các nguyên tắc giữ trạng thái nhập vai.",
+        "articles": [
             {
-                id: 'core-rp',
-                code: 'NHÓM 01',
-                countLabel: '4 điều',
-                section: 'QUY ĐỊNH CHUNG',
-                title: 'LUẬT NHẬP VAI CỐT LÕI',
-                summary: 'Các quy tắc nhập vai nền tảng về Metagaming, Powergaming, Value of Life và tính liên tục của nhân vật.',
-                articles: [
-                    { code: 'MG', title: 'Metagaming (MG)', desc: 'Nghiêm cấm sử dụng thông tin ngoài game (OOC, stream, Discord, chat ngoài) để hành động hoặc đưa ra quyết định trong nhân vật (IC).' },
-                    { code: 'PG', title: 'Powergaming (PG)', desc: 'Không ép buộc hành động phi thực tế hoặc tước đoạt quyền phản ứng hợp lý của người chơi khác trong tình huống RP.' },
-                    { code: 'NVL', title: 'Value of Life (NVL)', desc: 'Luôn đặt sự an toàn và tính mạng nhân vật lên hàng đầu khi đang bị khống chế, chĩa vũ khí hoặc gặp nguy hiểm cận kề.' },
-                    { code: 'IC-OOC', title: 'Rạch Ròi IC & OOC', desc: 'Giữ trọn vẹn thái độ nhập vai trong game; mọi khiếu nại hoặc trao đổi OOC thực hiện đúng kênh quy định.' }
+                "code": "RP",
+                "title": "Luôn giữ trạng thái nhập vai",
+                "points": [
+                    "Nhân vật của bạn phải có cái tên hợp lí, và phù hợp với cộng đồng (VD: Daniel Lee, Emily Harris,...).",
+                    "Toxic và phát ngôn có tính bôi nhọ, xúc phạm, lăng mạ một cá nhân hoặc tập thể nào ở bất kì nền tảng nào về server (Discord, Nimo, Facebook,...) có thể khiến bạn bị cấm bất kỳ lúc nào.",
+                    "Hãy tôn trọng nhau: giao tiếp một cách lịch sự, tránh sỉ nhục, quấy rối hoặc phân biệt đối xử.",
+                    "Khi tham gia server bắt buộc phải có record, ban quản trị có quyền yêu cầu cung cấp POV bất kì lúc nào trong vòng 48h.",
+                    "Tên Discord: Sử dụng tên đúng username và username phải là một cái tên đáng tin cậy.",
+                    "Cần có mic chất lượng, hoạt động tốt.",
+                    "Nên bật các phần mềm quay phim để đảm bảo quyền lợi cho chính mình.",
+                    "Tất cả các mâu thuẫn trong IC phải được giải quyết trong IC.",
+                    "Việc AFK trong thời gian dài trong server bị cấm.",
+                    "Không chấp nhận Rulesplaining. \"Rulesplaining\" - Khi một người phạm luật trước mặt bạn, bạn ngưng tình huống và bắt đầu giải thích quy tắc cho họ một cách không cần thiết hoặc quá nhiều.",
+                    "Trong trường hợp xảy ra sự cố, vẫn giữ trạng thái nhập vai và tố cáo người chơi nếu cần. Không được ngưng tình huống và thông báo với người chơi rằng họ đang vi phạm luật server."
                 ]
             },
             {
-                id: 'combat-conduct',
-                code: 'NHÓM 02',
-                countLabel: '3 điều',
-                section: 'QUY ĐỊNH CHUNG',
-                title: 'XỬ LÝ XUNG ĐỘT & TẤN CÔNG',
-                summary: 'Quy định rõ ràng về lý do giao tranh, phương tiện và hành vi gây sát thương không có bối cảnh nhập vai.',
-                articles: [
-                    { code: 'RDM', title: 'Random Deathmatch (RDM)', desc: 'Cấm tấn công, đánh hoặc bắn người chơi khác khi chưa có bối cảnh, mâu thuẫn hoặc tương tác RP hợp lệ trước đó.' },
-                    { code: 'VDM', title: 'Vehicle Deathmatch (VDM)', desc: 'Cấm dùng phương tiện làm vũ khí cán, đâm người chơi khác một cách cố ý hoặc thiếu căn cứ nhập vai.' },
-                    { code: 'COMBAT-LOG', title: 'Thoát Game Khi Đang RP', desc: 'Không tự ý ngắt kết nối hoặc thoát khỏi tình huống đang tương tác với người chơi khác hay lực lượng chức năng.' }
+                "code": "IC-OOC",
+                "title": "Giải thích về OOC và IC",
+                "points": [
+                    "OOC (out of character): Ngoài đời thực và không liên quan gì đến game.",
+                    "IC (in character): Luôn luôn nhập vai cho đến khi hết tình huống dù bất kỳ điều gì xảy ra. Khi RP kết thúc, bạn có thể Report sau."
                 ]
             },
             {
-                id: 'safezones',
-                code: 'NHÓM 03',
-                countLabel: '2 điều',
-                section: 'CỘNG ĐỒNG & HỖ TRỢ',
-                title: 'KHU VỰC AN TOÀN & ĐÔ THỊ',
-                summary: 'Bảo vệ trật tự tại các địa điểm công cộng trọng yếu và đảm bảo trải nghiệm ổn định cho cư dân mới.',
-                articles: [
-                    { code: 'SZ-01', title: 'Khu Vực An Toàn (Safezone)', desc: 'Nghiêm cấm cướp bóc, bắt cóc hoặc gây hấn vũ trang tại bệnh viện, đồn cảnh sát, garage trung tâm và điểm spawn.' },
-                    { code: 'SZ-02', title: 'Tôn Trọng Không Gian Công Cộng', desc: 'Giữ trật tự, âm lượng voice chat và hành vi phù hợp tại các khu vực đông người qua lại.' }
+                "code": "OOC",
+                "title": "Sử dụng chat /OOC",
+                "points": [
+                    "Chat /OOC chỉ được sử dụng khi gặp các vấn đề kĩ thuật khi đang nhập vai: desync, mis-click, hỏng microphone…. Việc sử dụng /OOC không đúng mục đích sẽ dẫn đến lệnh cấm khỏi máy chủ."
                 ]
             },
             {
-                id: 'gang-crime',
-                code: 'NHÓM 04',
-                countLabel: '3 điều',
-                section: 'CỘNG ĐỒNG & HỖ TRỢ',
-                title: 'TỔ CHỨC NGẦM & PHI VỤ',
-                summary: 'Nguyên tắc vận hành băng nhóm, thương lượng con tin và quy mô lực lượng tham gia các phi vụ lớn.',
-                articles: [
-                    { code: 'CR-01', title: 'Tổ Chức & Cốt Truyện Ngầm', desc: 'Mọi hoạt động băng nhóm cần có chiều sâu cốt truyện, phân vai rõ ràng và tuân thủ giới hạn nhân sự quy định.' },
-                    { code: 'CR-02', title: 'Quy Tắc Thương Lượng', desc: 'Tôn trọng thời gian đàm phán và an toàn của con tin trong các tình huống cướp hoặc kiểm soát địa bàn.' },
-                    { code: 'CR-03', title: 'Cân Bằng Đối Đầu', desc: 'Không lạm dụng bug map, lỗi đồng bộ hoặc hành vi thiếu thể thao trong các pha giao tranh.' }
+                "code": "MG",
+                "title": "Metagaming",
+                "points": [
+                    "Người chơi không được đem các thông tin, câu chuyện vào việc nhập vai (Stream chat, Discord)… nhằm mục đích giành lợi thế trong tình huống."
                 ]
             },
             {
-                id: 'legal-jobs',
-                code: 'NHÓM 05',
-                countLabel: '2 điều',
-                section: 'CỘNG ĐỒNG & HỖ TRỢ',
-                title: 'LỰC LƯỢNG CHỨC NĂNG & DOANH NGHIỆP',
-                summary: 'Chuẩn mực tác phong cho cảnh sát, y tế, cứu hộ và các cơ sở kinh doanh hợp pháp trong thành phố.',
-                articles: [
-                    { code: 'LJ-01', title: 'Tác Phong Công Vụ', desc: 'Thành viên lực lượng công quyền và y tế giữ thái độ chuyên nghiệp, minh bạch và xử lý công bằng theo quy trình.' },
-                    { code: 'LJ-02', title: 'Hoạt Động Kinh Tế Hợp Pháp', desc: 'Khuyến khích xây dựng chuỗi cung ứng, dịch vụ và tuyển dụng công dân hoàn toàn thông qua nhập vai.' }
+                "code": "PG",
+                "title": "Powergaming(PG/FailRP)",
+                "points": [
+                    "Là thực hiện các hành động phi thực tế mà ngoài đời không thể làm được hoặc vi phạm nguyên tắc của trò chơi để có lợi thế. Điều này thường được coi là không công bằng và có thể làm mất đi tính chân thực và trải nghiệm của trò chơi.",
+                    "Áp dụng suy nghĩ của chính bạn để thực hiện hành động trong Game với mục đích trục lợi, phi thực tế:",
+                    "Báo thông tin cho đồng đội khi bị bất tỉnh.",
+                    "Luôn tìm cách kiếm tiền nhanh thật nhanh, chứ không thật sự roleplay theo meta của game.",
+                    "Còng một người đang chạy.",
+                    "Người chính phủ không tuân thủ luật ,lam dụng...",
+                    "Nói chuyện/Gọi điện khi đã đã chết hoặc gọi điện/radio trong lúc bị còng tay.",
+                    "Tránh sử dụng những từ ngữ như là Hồi sinh, hồi máu…",
+                    "Việc sử dụng / me và /notes nên được sử dụng càng nhiều càng tốt để giúp hỗ trợ các tình huống rp.",
+                    "Lạm dụng kéo người khi người khác chết. (Không có tình huống cụ thể, gây ức chế người khác)",
+                    "Việc camp các địa điểm nghề nghiệp mà người chơi tập trung đông để bắt cóc/thu tiền/bảo kê... là không được phép."
                 ]
             },
             {
-                id: 'sanctions',
-                code: 'NHÓM 06',
-                countLabel: '2 điều',
-                section: 'CỘNG ĐỒNG & HỖ TRỢ',
-                title: 'CHẾ TÀI & KHIẾU NẠI',
-                summary: 'Cơ chế cảnh cáo, tạm khóa tài khoản và gửi bằng chứng khiếu nại lên Ban Quản Trị Grand Roleplay.',
-                articles: [
-                    { code: 'SN-01', title: 'Phân Cấp Xử Lý Vi Phạm', desc: 'Tùy mức độ tái phạm và ảnh hưởng tới cộng đồng, BQT áp dụng cảnh cáo, trừ điểm hoặc tạm khóa truy cập.' },
-                    { code: 'SN-02', title: 'Cung Cấp Bằng Chứng Khiếu Nại', desc: 'Mọi đơn khiếu nại cần kèm video ghi hình rõ nét, mốc thời gian và ID liên quan để được xem xét khách quan.' }
+                "code": "NON-RP",
+                "title": "Non RP",
+                "points": [
+                    "Fail RP là khi ai đó không nhập vai đúng cách, nghĩa là họ cố tình làm điều gì đó mà họ sẽ không làm IRL (in real life).",
+                    "(Ví dụ: không nhập vai bị thương nặng, chẳng hạn như bị bắn nhiều phát và bỏ đi mà không có phản ứng gì.)"
+                ]
+            },
+            {
+                "code": "LOW",
+                "title": "Low Effort Roleplay",
+                "points": [
+                    "Low Effort Roleplay được định nghĩa là không cố gắng nhập vai vào nhân vật mà bạn tham gia theo một cách nào đó.",
+                    "Bắn trực tiếp mà không có bất kỳ cảnh báo trước nào cho bên đối diện (có thể là Cảnh sát/Tội phạm/Hoặc bất kỳ bên nào khác có liên quan).",
+                    "Cướp bóc bất kỳ người chơi nào mà không có nhiều tình huống roleplay dành cho họ đều bị cấm và được coi là Low Effort Roleplay."
+                ]
+            },
+            {
+                "code": "1WAY",
+                "title": "RP 1 chiều",
+                "points": [
+                    "Tạo ra một tình huống khiến đuối phương không thể tiếp nhận thông tin một cách trọn vẹn.",
+                    "Khi khởi đầu giao tranh bên khởi đầu bắt buộc phải đưa thông tin cho bên còn lại nắm bằng RP. Trừ các trường hợp bên khởi đầu là bên chủ động thực hiện hành động vd: cướp cần từ người khác, đột nhập nhà người khác...."
+                ]
+            },
+            {
+                "code": "BC",
+                "title": "Breaking Character",
+                "points": [
+                    "Breaking character chỉ xảy ra khi được sự đồng ý OOC giữa người chơi.",
+                    "Việc deal trước về các tình huống, vd:Chặt tay, lấy bất kì bộ phận nào"
                 ]
             }
-        ];
+        ]
+    },
+    {
+        "id": "combat-conduct",
+        "code": "NHÓM 02",
+        "countLabel": "8 điều",
+        "section": "QUY ĐỊNH CHUNG",
+        "title": "XỬ LÝ XUNG ĐỘT & TẤN CÔNG",
+        "summary": "NVL, DM, RDM, VDM, Spawn Killing, NLR, CK và các quy định về giao tranh, hồi sinh, trốn tránh tình huống.",
+        "articles": [
+            {
+                "code": "NVL",
+                "title": "Not Valuing Life (NVL)",
+                "points": [
+                    "Không cảm thấy sợ hãi, khi bạn bị đe dọa bằng vũ khí hoặc mối nguy hiểm đến từ các phương tiện khác.",
+                    "Không được phép tổ chức/diễn ra các cuộc đấu súng tại Trụ sở Cảnh sát hoặc Bệnh viện.",
+                    "Không được kích động băng nhóm/cảnh sát hoặc các cá nhân có vũ trang mà không có lý do chính đáng của nhân vật.",
+                    "Người chơi không nên đi vào các tình huống mà có cuộc đấu súng đang diễn ra, giữa hai nhóm với nhau hoặc một nhóm với cảnh sát."
+                ]
+            },
+            {
+                "code": "DM",
+                "title": "Deathmatching (DM)",
+                "points": [
+                    "Tấn công người chơi không thông qua nhập vai.",
+                    "Không có tình huống tương tác trước đó, tấn công người khác không có lý do và mục đích nhất định."
+                ]
+            },
+            {
+                "code": "RDM-VDM",
+                "title": "Random Death Match (RDM) & Vehicle Death Match (VDM)",
+                "points": [
+                    "Tấn công người chơi/nhóm khác mà không có bất kỳ câu chuyện nào dẫn đến việc đó (RDM).",
+                    "Tấn công người chơi/nhóm khác bằng xe với mục đích giết/hạ gục họ mà không vì lý do tai nạn (VDM).",
+                    "Tông xe của người khác với tốc độ >= 100 MPH/KM/H (Ramming) (VDM).",
+                    "Ngoài ra, Car Ramming cũng bị cấm, tức là vận hành xe với tốc độ cao để tấn công cá nhận và xe khác."
+                ]
+            },
+            {
+                "code": "SPAWN",
+                "title": "Spawn Killing",
+                "points": [
+                    "Không tấn công người khác khi họ vừa thoát khỏi vị trí spawn. (Mới vào game, mới nhập viện, mới ra khỏi chung cư/thang máy, mới hồi sinh...)"
+                ]
+            },
+            {
+                "code": "AVOID",
+                "title": "Avoiding RP",
+                "points": [
+                    "AFK /Quit game để trốn tránh tình huống.",
+                    "Nếu gặp bất kỳ vấn đề kỹ thuật bạn có quyền /ooc hoặc liên hệ trực tiếp tại discord để xin tiếp tục tình huống.",
+                    "Đi vào các địa điểm spawn để trốn tình huống.",
+                    "Bạn không được hồi sinh (giữ E) hoặc F1 Local EMS nếu bạn đã được thông báo rằng cảnh sát hoặc EMS đang trên đường đến."
+                ]
+            },
+            {
+                "code": "NLR",
+                "title": "New Life Rule (NLR)",
+                "points": [
+                    "Nếu nhân vật của bạn bị thương nặng, bất tỉnh bạn phải hồi sinh về viện và phải quên đi tất cả kí ức trước đó.",
+                    "Bạn phải cố gắng liên hệ với sự trợ giúp y tế trước khi bạn Local EMS để về viện."
+                ]
+            },
+            {
+                "code": "CK",
+                "title": "Character Kill (CK)",
+                "points": [
+                    "Khai tử nhân vật nếu muốn người chơi khai tử nhân vật một cách Roleplay. (Tự tử hay bị ám sát). Điều này chỉ có thể thực hiện khi người chơi chấp nhận khai tử và báo cáo lên Staff."
+                ]
+            },
+            {
+                "code": "COP",
+                "title": "Cop Baiting",
+                "points": [
+                    "Người A đang ở hiện trường với các cảnh sát, người B không liên quan đến tình huống đó lại đến gần, và đá vào xe của người A mà không có lý do, và chạy trốn khiến các cảnh sát phải đuổi theo.",
+                    "Quay lại tình huống sau khi trốn thoát để cảnh sát tìm thấy và cố gắng leo thang tình huống thành một cuộc đấu súng và lấy đồ từ các cảnh sát.",
+                    "Cố gắng để thu hút sự chú ý của cảnh sát mà không có lý do chính đáng."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "safezones",
+        "code": "NHÓM 03",
+        "countLabel": "2 điều",
+        "section": "CỘNG ĐỒNG & HỖ TRỢ",
+        "title": "KHU VỰC AN TOÀN & RESTART",
+        "summary": "Các khu vực cấm hành vi phạm tội (Anti-Crime-Zones) và quy định trước, sau khi restart server.",
+        "articles": [
+            {
+                "code": "ACZ",
+                "title": "Anti-Crime-Zones",
+                "points": [
+                    "Là khu vực cấm thực hiện các hành vi phạm tội (giết người, bắt cóc, cướp, đánh đập…). Nhưng nếu thực hiện ở ngoài khu vực dẫn đến vào trong Safezone thì bạn vẫn có thể tiếp tục nhưng tuy nhiên nó phải thực tế.",
+                    "Ví dụ: bạn bị truy đuổi bởi kẻ thù ở ngoài Safezone, nhưng không may xe bị hỏng ở trong Safezone, bạn được phép xuống xe để nổ súng chống trả. Nó không được coi là Powergaming.",
+                    "Thực hiện hành vi phạm tội (giết người, bắt cóc, cướp, đánh đập…) trong đồn cảnh sát LSPD, hoặc các tòa nhà chính phủ sẽ được coi là khủng bố và tình huống đó sẽ lập tức chuyển sang tình huống CK (Character Kill) mà không cần sự cho phép của hai bên. Nó sẽ kết thúc cho đến khi nhân viên chính phủ bắt được hoặc giết chết (nhóm) tội phạm đó.",
+                    "Các hành động gây chuyện đánh nhau không được phép diễn ra ở các khu vực làm việc với chính phú như: Bệnh Viện, Đồn LSPD, City Hall.",
+                    "Sân bay.",
+                    "Các toà nhà của chính phủ.",
+                    "Ngân hàng.",
+                    "Cửa hàng quần áo, barbershop, cửa hàng súng.",
+                    "Các điểm làm việc trong máy chủ (Jobs)."
+                ]
+            },
+            {
+                "code": "RESTART",
+                "title": "Situation Restart",
+                "points": [
+                    "Không được thực hiện bất kì vụ cướp nào trước và sau khi restart 30p.",
+                    "Không được ngưng trạng thái nhập vai hoặc không nghiêm túc trước khi restart server (động đất), tất cả phải giữ trạng thái nhập vai. Tất cả người chơi không được tạo các tình huống liên quan tới PD trước 1 tiếng restart."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "gang-crime",
+        "code": "NHÓM 04",
+        "countLabel": "4 điều",
+        "section": "CỘNG ĐỒNG & HỖ TRỢ",
+        "title": "TỔ CHỨC NGẦM & PHI VỤ",
+        "summary": "Luật Gang, hoạt động Criminal, cướp bóc, loot đồ và giới hạn nhân vật trong băng nhóm.",
+        "articles": [
+            {
+                "code": "CRIME",
+                "title": "Criminal Activities",
+                "points": [
+                    "Tội phạm hoặc Cá nhân tham gia vào các tình huống PvP, không được lôi kéo hoặc gọi những người chơi không liên quan tham gia vào tình huống đó.",
+                    "Tất cả hoạt động thường ngày của Criminal chỉ quy định tối đa 6 người/nhóm/tình huống và tối đa 3 xe.",
+                    "Nhóm tội phạm chỉ nên bao gồm những người mà nhân vật đã gặp quen biết trong thành phố trên 7 ngày.",
+                    "Việc báo thông tin tới hoặc giữa các nhân vật (như người canh gác, liên lạc qua radio) sẽ được tính bạn đang trong tình huống đó.",
+                    "Được phép buôn lậu các vật phẩm vào trong nhà tù, tuy nhiên bắt buộc phải có lý do RP hợp lý cho nhu cầu/mong muốn đặt tính mạng của họ vào tình thế nguy hiểm.",
+                    "Bạn không được phép tiếp tế trong một vụ cướp khi cảnh sát đã đến hiện trường. Bạn không được phép can thiệp vào các 'vụ cướp' của bên khác khi vụ cướp đó đã được bắt đầu.",
+                    "Cướp bóc được cho phép.",
+                    "Mọi người phải thể hiện sự sợ hãi khi tình huống trong vai trò người yêu cầu. Nếu vi phạm, sẽ bị x2 hình phạt.",
+                    "Tạo ra một kịch bản cướp nhưng mục đích để đấu súng với PD. Nếu vi phạm, sẽ bị x2 hình phạt.",
+                    "Bạn không thể cướp mọi lúc hoặc mọi nơi; Chúng tôi sẽ cho phép bạn quyết định cách bắt đầu. Admin sẽ theo dõi quá trình nhập vai của bạn, quyết định liệu nó có phù hợp với tiêu chuẩn hay không, và nếu không, sẽ có hình phạt tương ứng."
+                ]
+            },
+            {
+                "code": "GANG",
+                "title": "Luật Gang",
+                "points": [
+                    "Quy định tối đa số thành viên băng đảng là 15 người.",
+                    "Các băng nhóm không được phép liên minh với nhau.",
+                    "Bạn không được sử dụng các thành viên từ các băng nhóm khác để giúp chiến đấu trong các cuộc chiến.",
+                    "Bạn cũng không được phép tham gia nhiều băng nhóm trong cùng thời điểm. Gang bạn phải có màu cờ sắc áo rõ ràng.",
+                    "Khu vực hoạt động: Các bạn phải xác định được Gang bạn đang chơi đường phố hay Mafia. (Vì bạn không thể nào 1 Gang Mafia lại sống ở khu ổ chuột được). Khi bạn có được chỗ ở bạn phải đi thới thiệu cho các Gang khác trong thành phố rằng đây là nhà của tôi đang hoạt động (Nhằm mục đích cho các Gang khác biết bạn đang ở đây). Nếu có 1 Gang khác tới và muốn thấy chỗ của bạn, bạn phải đứng lên để bảo vệ ngôi nhà của mình. LƯU Ý: Những khu vực bạn hoạt động đó không được gọi nhà mà chỉ nơi các bạn tụ tập lại với nhau nên PD có quyền vào khu vực bạn hoạt động. Bạn phải làm cái gì đó để chứng minh. Bạn chỉ có thể tham gia một cuộc chiến với một nhóm tại một thời điểm.",
+                    "Trước khi bắn nhau bạn phải RP để đưa thông tin cho đối phương biết chuyện gì đang xảy ra.",
+                    "Bắt buộc phải thương lượng số người tham gia, thời gian, địa điểm. (Số lượng người tham gia được phép chênh lệch tối đa 3 người).",
+                    "Trước khi sử dụng vũ lực để tham gia thanh toán các bên phải có một kịch bản RP phù hợp.",
+                    "Khi 2 bên đang bắt đầu cuộc chiến các bên khác không được phép đến gần khu vực với lý do nhiều chuyện, vớt xác...(NVL).",
+                    "Trước khi bắn nhau bạn phải RP để đưa thông tin cho đối phương biết chuyện gì đang xảy ra.",
+                    "Những hành động lên mạng xã hội twitter Var trên đó được xem là PG. Hãy Var theo đúng chất Gang đừng có chuyện gì cũng đem lên twitter.",
+                    "Khi đang xảy ra tranh chấp và có PD xuất hiện bạn không được phép kết hợp cả 2 gang để giao tranh với PD rồi tiếp tục cuộc chiến.",
+                    "Và cuối cùng hãy tôn trọng Gang, vì mọi việc bạn sẽ do Gang bạn lãnh đủ."
+                ]
+            },
+            {
+                "code": "MULTI",
+                "title": "Multiple Characters: (từ cùng một người chơi) trong một gang/tổ chức.",
+                "points": [
+                    "Điều này không được phép. Nói chung là cố gắng tránh tạo ra nhiều nhân vật có cùng một câu chuyện/kịch bản và có thể sử dụng cùng một thông tin để đạt được mục đích của bản thân.",
+                    "Trong vòng 24h chỉ được phép chơi 1 nhân vật Nghĩa là trong vòng 24h nếu bạn xác định chơi nhân vật nào thì phải chơi nhân vật đó đến hết ngày. Tránh tình trạng đang chơi nhân vật này nhảy qua nhân vật khác."
+                ]
+            },
+            {
+                "code": "LOOT",
+                "title": "Loot boxing",
+                "points": [
+                    "Việc lấy đồ của người chơi khác không phù hợp với tình huống đang diễn ra là sai quy định. Ví dụ:...",
+                    "Mâu thuẫn dẫn đến hạ gục nhau thì mục đích là hạ gục nhau không phải loot đồ.",
+                    "Hạ gục cảnh sát để bỏ trốn chứ không phải để cướp súng."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "content-rules",
+        "code": "NHÓM 05",
+        "countLabel": "2 điều",
+        "section": "CỘNG ĐỒNG & HỖ TRỢ",
+        "title": "MUA BÁN & NỘI DUNG CẤM",
+        "summary": "Quy định mua bán hàng cấm và các nội dung bị nghiêm cấm: chính trị, bôi nhọ, ERP, nhập vai trẻ em.",
+        "articles": [
+            {
+                "code": "SELL",
+                "title": "Non Roleplay Selling",
+                "points": [
+                    "Nghiêm cấm bán các mặt hàng cấm trên mạng xã hội kể cả dùng tiếng lóng.",
+                    "Nghiêm cấm mua bán trao đổi hàng cấm ở khu vực công cộng.",
+                    "Thực hiện các cuộc giao dịch hàng thiếu màn nhập vai phù hợp."
+                ]
+            },
+            {
+                "code": "ERP",
+                "title": "RP chính trị, bôi nhọ, làm nhục, ERP (tình dục)",
+                "points": [
+                    "Nghiêm cấm các hành vi RP về chính trị, bôi nhọ, làm nhục đối với cấp độ cá nhân hoặc nhóm cá nhân.",
+                    "Các hành vi RP liên quan tới vấn đề tình dục đều bị cấm.",
+                    "Nhập vai trẻ em cũng bị cấm tuyệt đối.",
+                    "Đừng lấy lý do đấy là tính cách nhân vật, điều đó sẽ không được chấp nhận."
+                ]
+            }
+        ]
+    },
+    {
+        "id": "sanctions",
+        "code": "NHÓM 06",
+        "countLabel": "2 điều",
+        "section": "CỘNG ĐỒNG & HỖ TRỢ",
+        "title": "GIAN LẬN & LẠM DỤNG",
+        "summary": "Hack/Bug/Cheat, phần mềm thứ 3 và lạm dụng Animation (Emote) để trục lợi.",
+        "articles": [
+            {
+                "code": "CHEAT",
+                "title": "Cheating / Bug Abusing",
+                "points": [
+                    "Việc sử dụng bất kỳ hack/bug/cheat nào để trục lợi cho cá nhân sẽ dẫn đến hậu quả nghiêm trọng.",
+                    "Việc sử dụng phần mềm thứ 3 sẽ dẫn đến lệnh cấm vĩnh viễn."
+                ]
+            },
+            {
+                "code": "ANIM",
+                "title": "Animation Exploit",
+                "points": [
+                    "Dùng lệnh hành động để trốn tránh, né đạn, hành động phi thường nhờ các lệnh hành động để lạm dụng nó thoát chết với mưu đồ cá nhân không có thực trong đời sống.",
+                    "Nghiêm cấm sử dụng Hành động (Emote) có lợi cho bản thân khi đang trong tình huống như: Giao tranh, Chạy cảnh sát...",
+                    "Nghiêm cấm sử dụng Hành động (Emote) để lợi dụng BUG chuộc lợi cho bản thân.",
+                    "Nghiêm cấm sử dụng Hành động (Emote) để lợi dụng BUG chuộc lợi cho bản thân.",
+                    "Nghiêm cấm sử dụng Hành động chung (Emote) quấy phá và gây ảnh hưởng đến quá trình RP của người khác."
+                ]
+            }
+        ]
+    }
+];
+
+        function escHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
 
         function handleDiscordLoginClick(intendedAction = null) {
             if (intendedAction) pendingAuthAction = intendedAction;
@@ -2241,7 +2495,7 @@
                                    group.summary.toLowerCase().includes(query) ||
                                    group.section.toLowerCase().includes(query);
                 const matchArticle = group.articles.some(art =>
-                    art.title.toLowerCase().includes(query) || art.desc.toLowerCase().includes(query)
+                    art.title.toLowerCase().includes(query) || art.points.join(' ').toLowerCase().includes(query)
                 );
                 return matchGroup || matchArticle;
             });
@@ -2307,7 +2561,7 @@
                         <span class="px-2 py-0.5 rounded bg-white text-black font-mono font-bold text-[11px]">${art.code}</span>
                         <h4 class="font-bold text-sm sm:text-base text-white">${art.title}</h4>
                     </div>
-                    <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${art.desc}</p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-300 leading-relaxed marker:text-neutral-500">${art.points.map(p => `<li>${escHtml(p)}</li>`).join('')}</ul>
                 </div>
             `).join('');
 
@@ -2413,7 +2667,7 @@
             const toast = document.createElement('div');
             toast.className = 'pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-xl bg-white text-black shadow-2xl border border-neutral-300 transform transition-all duration-300 translate-y-4 opacity-0';
             toast.innerHTML = `
-                <div class="w-6 h-6 rounded-full bg-black text-white flex items-center justify-center shrink-0">
+                <div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
                 </div>
                 <span class="text-xs sm:text-sm font-bold tracking-tight">${message}</span>
@@ -2566,7 +2820,7 @@
                 const statusBadge = document.getElementById('hero-status-badge');
                 if (submittedApplication) {
                     statusBadge.textContent = 'Đang chờ BQT duyệt';
-                    statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-white text-black font-bold uppercase tracking-wider';
+                    statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-amber-400 text-black font-bold uppercase tracking-wider';
                 } else {
                     statusBadge.textContent = 'Chưa nộp hồ sơ';
                     statusBadge.className = 'px-2.5 py-0.5 rounded-md bg-white/10 border border-white/20 text-white font-bold uppercase tracking-wider';
@@ -2583,7 +2837,7 @@
             const len = backstoryInput.value.length;
             charCounter.textContent = `${len} / 150 ký tự tối thiểu`;
             if (len >= 150) {
-                charCounter.className = 'text-xs font-mono px-3 py-1 rounded-lg bg-white text-black font-bold';
+                charCounter.className = 'text-xs font-mono px-3 py-1 rounded-lg bg-emerald-400 text-black font-bold';
             } else {
                 charCounter.className = 'text-xs font-mono px-3 py-1 rounded-lg bg-dark-900 border border-white/15 text-neutral-400';
             }
