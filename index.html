@@ -2086,7 +2086,8 @@
 
                 showToast('Đang xác thực tài khoản Discord với máy chủ...');
                 try {
-                    const res = await fetch(REAL_DISCORD_OAUTH_CONFIG.tokenExchangeEndpoint, {
+                    const endpoint = REAL_DISCORD_OAUTH_CONFIG.tokenExchangeEndpoint;
+                    let res = await fetch(endpoint, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
@@ -2094,14 +2095,30 @@
                             redirect_uri: REAL_DISCORD_OAUTH_CONFIG.redirectUri
                         })
                     });
-                    const data = await res.json();
+
+                    // Nếu server trả về 405 (Method Not Allowed), thử gọi GET kèm query string
+                    if (res.status === 405) {
+                        const sep = endpoint.includes('?') ? '&' : '?';
+                        const getUrl = `${endpoint}${sep}code=${encodeURIComponent(authCode)}&redirect_uri=${encodeURIComponent(REAL_DISCORD_OAUTH_CONFIG.redirectUri)}`;
+                        res = await fetch(getUrl, { method: 'GET' });
+                    }
+
+                    const rawText = await res.text();
+                    let data = {};
+                    try {
+                        data = rawText ? JSON.parse(rawText) : {};
+                    } catch (_) {
+                        data = { error: rawText || `HTTP ${res.status}` };
+                    }
+
                     if (res.ok && data.user) {
                         applyAuthenticatedDiscordUser(data.user, `Chào mừng ${data.user.username} đã đăng nhập Discord!`);
                     } else {
-                        showToast(data.error || 'Chưa cấu hình DISCORD_CLIENT_SECRET trên Vercel.');
+                        const detail = data.error || data.message || `Lỗi máy chủ (HTTP ${res.status})`;
+                        showToast(`Xác thực Discord thất bại (${res.status}): ${detail}. Hãy kiểm tra route /api/auth/discord và DISCORD_CLIENT_SECRET trên Vercel.`);
                     }
                 } catch (err) {
-                    showToast('Chưa thể đổi mã xác thực Discord. Hãy kiểm tra endpoint /api/auth/discord.');
+                    showToast('Không thể kết nối tới /api/auth/discord. Hãy kiểm tra serverless function trên Vercel.');
                 }
             }
         }
