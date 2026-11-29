@@ -139,34 +139,74 @@
             position: absolute;
             left: 50%;
             top: 50%;
-            width: 190px;
-            height: 245px;
-            margin-left: -95px;
-            margin-top: -122.5px;
+            width: 112px;
+            height: 140px;
+            margin-left: -56px;
+            margin-top: -70px;
             will-change: transform, opacity;
             transform-origin: center center;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            /* KHÔNG transition 'transform' vì JS điều khiển nó theo cuộn chuột.
+               Hover dùng thuộc tính 'scale' & 'translate' riêng (cộng dồn với transform) nên mượt. */
+            scale: 1;
+            translate: 0 0;
+            transition:
+                scale 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                translate 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.4s ease,
+                box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                z-index 0.01s linear 0.12s;
+        }
+        .scatter-photo > img {
+            transition:
+                transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.5s ease;
+            transform: scale(1);
+            will-change: transform;
         }
         @media (min-width: 640px) {
             .scatter-photo {
-                width: 230px;
-                height: 290px;
-                margin-left: -115px;
-                margin-top: -145px;
+                width: 150px;
+                height: 188px;
+                margin-left: -75px;
+                margin-top: -94px;
+            }
+        }
+        @media (min-width: 900px) {
+            .scatter-photo {
+                width: 180px;
+                height: 225px;
+                margin-left: -90px;
+                margin-top: -112.5px;
             }
         }
         @media (min-width: 1024px) {
             .scatter-photo {
-                width: 255px;
-                height: 315px;
-                margin-left: -127.5px;
-                margin-top: -157.5px;
+                width: 225px;
+                height: 280px;
+                margin-left: -112.5px;
+                margin-top: -140px;
             }
         }
         .scatter-photo:hover {
+            scale: 1.07;
+            translate: 0 -10px;
             border-color: rgba(255, 255, 255, 0.85);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 255, 255, 0.14);
             z-index: 40 !important;
+            transition-delay: 0s, 0s, 0s, 0s, 0s;
+        }
+        .scatter-photo:hover > img {
+            transform: scale(1.06);
+            opacity: 1;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .scatter-photo,
+            .scatter-photo > img { transition: none; }
+        }
+        @media (max-width: 639px) {
+            .scatter-photo figcaption { padding: 0.5rem !important; }
+            .scatter-photo figcaption span:first-child { font-size: 8px !important; }
+            .scatter-photo figcaption span:last-child { font-size: 0.72rem !important; line-height: 1.1; display: block; }
         }
 
         /* Creative Monochrome Gallery Zone (Torn Frame + HUD Chamfer + Spotlight) */
@@ -3011,9 +3051,136 @@
             if (!section || !stage || photos.length === 0) return;
 
             let ticking = false;
+            let layoutWidth = 0;
+
+            // Mỗi lần tải trang là một "seed" ngẫu nhiên mới => ảnh tủa ra mỗi lần một kiểu.
+            // Khi đổi kích thước cửa sổ vẫn dùng lại seed này nên bố cục không nhảy lung tung.
+            const layoutSeed = (Math.random() * 4294967296) >>> 0;
+
+            // Thông số bố cục (được điều chỉnh theo độ rộng màn hình trong computeLayout)
+            const cfg = { maxRot: 6, hover: 1.07, pad: 8, edge: 14 };
+
+            function mulberry32(a) {
+                return function () {
+                    a |= 0; a = (a + 0x6D2B79F5) | 0;
+                    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                };
+            }
 
             function easeOutCubic(t) {
                 return 1 - Math.pow(1 - t, 3);
+            }
+
+            // ---- Kiểm tra va chạm giữa 2 hình chữ nhật xoay (SAT) ----
+            function corners(r) {
+                const c = Math.cos(r.ang), s = Math.sin(r.ang);
+                return [[-r.hw, -r.hh], [r.hw, -r.hh], [r.hw, r.hh], [-r.hw, r.hh]]
+                    .map(([x, y]) => [r.cx + x * c - y * s, r.cy + x * s + y * c]);
+            }
+
+            function rectsOverlap(a, b) {
+                // Loại nhanh: nếu 2 hình tròn ngoại tiếp còn không chạm nhau thì chắc chắn không đè
+                const dx = a.cx - b.cx, dy = a.cy - b.cy;
+                const ra = Math.hypot(a.hw, a.hh), rb = Math.hypot(b.hw, b.hh);
+                if (dx * dx + dy * dy >= (ra + rb) * (ra + rb)) return false;
+                const ca = corners(a), cb = corners(b);
+                const axes = [];
+                [a, b].forEach(r => {
+                    const c = Math.cos(r.ang), s = Math.sin(r.ang);
+                    axes.push([c, s], [-s, c]);
+                });
+                for (const [ax, ay] of axes) {
+                    let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
+                    for (const p of ca) { const d = p[0] * ax + p[1] * ay; if (d < minA) minA = d; if (d > maxA) maxA = d; }
+                    for (const p of cb) { const d = p[0] * ax + p[1] * ay; if (d < minB) minB = d; if (d > maxB) maxB = d; }
+                    if (maxA <= minB || maxB <= minA) return false; // có trục tách => không đè nhau
+                }
+                return true;
+            }
+
+            function tryLayout(W, H, rng, items, captionRect) {
+                const placed = [captionRect];
+                const result = [];
+                for (const it of items) {
+                    // Lấy vài vị trí hợp lệ ngẫu nhiên, ưu tiên những chỗ thoáng (xa ảnh khác)
+                    // để các ảnh trải đều ra khung thay vì dồn cục một góc.
+                    const candidates = [];
+                    for (let t = 0; t < 120 && candidates.length < 8; t++) {
+                        const ang = (rng() * 2 - 1) * cfg.maxRot * Math.PI / 180;
+                        const sc = 0.97 + rng() * 0.07;
+                        const hw = (it.w * sc * cfg.hover) / 2 + cfg.pad / 2;
+                        const hh = (it.h * sc * cfg.hover) / 2 + cfg.pad / 2;
+                        const ex = Math.abs(hw * Math.cos(ang)) + Math.abs(hh * Math.sin(ang));
+                        const ey = Math.abs(hw * Math.sin(ang)) + Math.abs(hh * Math.cos(ang));
+                        const rx = W / 2 - cfg.edge - ex;
+                        const ry = H / 2 - cfg.edge - ey;
+                        if (rx <= 0 || ry <= 0) return null;
+                        const r = { cx: (rng() * 2 - 1) * rx, cy: (rng() * 2 - 1) * ry, hw, hh, ang };
+                        if (placed.every(p => !rectsOverlap(r, p))) {
+                            let nearest = Infinity;
+                            for (const p of placed) {
+                                const d = Math.hypot(r.cx - p.cx, r.cy - p.cy);
+                                if (d < nearest) nearest = d;
+                            }
+                            candidates.push({ r, sc, nearest });
+                        }
+                    }
+                    if (candidates.length === 0) return null;
+                    candidates.sort((x, y) => y.nearest - x.nearest);
+                    // Chọn ngẫu hứng trong top 3 chỗ thoáng nhất
+                    const pick = candidates[Math.floor(rng() * Math.min(3, candidates.length))];
+                    placed.push(pick.r);
+                    result.push({ x: pick.r.cx, y: pick.r.cy, rot: pick.r.ang * 180 / Math.PI, scale: pick.sc });
+                }
+                return result;
+            }
+
+            function computeLayout() {
+                const W = stage.clientWidth;
+                if (!W) return; // trang chủ đang bị ẩn => giữ nguyên bố cục cũ
+                layoutWidth = W;
+
+                // Màn hình hẹp/cảm ứng: ít cần chừa chỗ cho hover, ảnh nghiêng ít hơn để xếp vừa 2 cột
+                const narrow = W < 640;
+                const canHover = !(window.matchMedia && window.matchMedia('(hover: none)').matches);
+                cfg.maxRot = narrow ? 4 : 6;
+                cfg.hover = canHover && !narrow ? 1.07 : 1;
+                cfg.pad = narrow ? 6 : 8;
+                cfg.edge = narrow ? 8 : 14;
+
+                const rng = mulberry32(layoutSeed);
+                const items = photos.map(p => ({ w: p.offsetWidth, h: p.offsetHeight }));
+
+                let capW = 0, capH = 0;
+                if (centerCaption) {
+                    const cr = centerCaption.getBoundingClientRect();
+                    capW = cr.width + 24;
+                    capH = cr.height + 24;
+                }
+                const captionRect = { cx: 0, cy: 0, hw: capW / 2, hh: capH / 2, ang: 0 };
+
+                const photoArea = items.reduce((sum, it) => sum + it.w * it.h * cfg.hover * cfg.hover, 0);
+                const minH = narrow ? 560 : 520;
+                let H = Math.max(minH, (photoArea + capW * capH) / (W * (narrow ? 0.62 : 0.6)));
+
+                let result = null;
+                for (let grow = 0; grow < 60 && !result; grow++) {
+                    for (let attempt = 0; attempt < 30 && !result; attempt++) {
+                        result = tryLayout(W, H, rng, items, captionRect);
+                    }
+                    if (!result) H *= 1.04; // chưa đủ chỗ => kéo cao khung thêm một chút rồi thử lại
+                }
+                if (!result) return;
+
+                stage.style.height = `${Math.ceil(H)}px`;
+                photos.forEach((photo, i) => {
+                    photo.dataset.tx = result[i].x.toFixed(1);
+                    photo.dataset.ty = result[i].y.toFixed(1);
+                    photo.dataset.rot = result[i].rot.toFixed(2);
+                    photo.dataset.scale = result[i].scale.toFixed(3);
+                });
             }
 
             function updateScatter() {
@@ -3026,10 +3193,6 @@
                 const rawProgress = Math.min(1, Math.max(0, traveled / totalTravel));
                 const eased = easeOutCubic(rawProgress);
 
-                const stageWidth = stage.clientWidth || window.innerWidth;
-                const horizontalScale = Math.min(1, Math.max(0.36, stageWidth / 1160));
-                const verticalScale = stageWidth < 640 ? 0.72 : 1;
-
                 if (progressBar) {
                     progressBar.style.width = `${Math.round(eased * 100)}%`;
                 }
@@ -3041,8 +3204,8 @@
                 }
 
                 photos.forEach((photo, idx) => {
-                    const targetX = parseFloat(photo.dataset.tx || '0') * horizontalScale;
-                    const targetY = parseFloat(photo.dataset.ty || '0') * verticalScale;
+                    const targetX = parseFloat(photo.dataset.tx || '0');
+                    const targetY = parseFloat(photo.dataset.ty || '0');
                     const targetRot = parseFloat(photo.dataset.rot || '0');
                     const targetScale = parseFloat(photo.dataset.scale || '1');
 
@@ -3066,9 +3229,30 @@
                 }
             }
 
+            let resizeTimer = null;
+            function onResize() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    // Chỉ tính lại khi chiều rộng thật sự đổi (tránh giật khi thanh địa chỉ mobile co giãn)
+                    if (Math.abs(stage.clientWidth - layoutWidth) > 30) computeLayout();
+                    onScrollOrResize();
+                }, 150);
+            }
+
             window.addEventListener('scroll', onScrollOrResize, { passive: true });
-            window.addEventListener('resize', onScrollOrResize, { passive: true });
+            window.addEventListener('resize', onResize, { passive: true });
+
+            computeLayout();
             updateScatter();
+
+            // Font Oswald tải xong có thể làm đổi kích thước dòng chữ giữa => tính lại một lần
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    layoutWidth = 0;
+                    computeLayout();
+                    onScrollOrResize();
+                });
+            }
         })();
 
         (function initGalleryZone() {
